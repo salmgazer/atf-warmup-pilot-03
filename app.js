@@ -1,18 +1,12 @@
+import { restore, persist as writeTasks } from './storage.js';
 const form = document.querySelector('#taskForm');
 const input = document.querySelector('#taskInput');
 const list = document.querySelector('#taskList');
 const status = document.querySelector('#status');
-const storageKey = 'atf-warmup-pilot-03-items';
-function restore() {
-  try { const saved = JSON.parse(localStorage.getItem(storageKey) || '[]'); return Array.isArray(saved) ? saved : []; }
-  catch { return []; }
-}
 let tasks = restore();
 function persist() {
-  try { localStorage.setItem(storageKey, JSON.stringify(tasks)); }
-  catch { status.textContent = 'Tasks are available for this session only.'; }
+  if (writeTasks(tasks) === false) status.textContent = 'Tasks are available for this session only.';
 }
-
 function render() {
   list.replaceChildren();
   const visible = tasks;
